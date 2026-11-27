@@ -1,0 +1,11 @@
+kitty:
+  # Тема: dark | light — выбор в style/init.conf.tmpl
+  theme: dark
+  # Роли модификаторов для биндов (binds/*.conf.tmpl)
+  mods:
+    darwin:
+      main: super      # ⌘ command
+      superRole: alt   # option — raycast и редкие сочетания
+    linux:
+      main: ctrl
+      superRole: super # win
