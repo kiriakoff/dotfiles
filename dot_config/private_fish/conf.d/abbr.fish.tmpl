@@ -1,0 +1,24 @@
+if status --is-interactive
+    abbr --add l ls -l
+    abbr --add ll ls -la
+    abbr --add v nvim
+    abbr --add py python3
+    abbr --add dc docker compose
+    abbr --add dcu dc up --detach
+    abbr --add dcur dcu --force-recreate
+    abbr --add dcub dcu --build
+    abbr --add dcubr dcub --force-recreate
+    abbr --add dcd dc down
+    abbr --add dcl dc logs
+    abbr --add ssh kitten ssh
+    abbr --add zz lazygit
+    abbr --add tree tree -C
+    abbr --add cd-chezmoi cd ~/.local/share/chezmoi
+    abbr --add upd 'task -g all'
+{{- if eq .chezmoi.os "darwin" }}
+
+    # corporate software (mac only)
+    abbr --add nn nessy
+    abbr --add tt tclaude
+{{- end }}
+end

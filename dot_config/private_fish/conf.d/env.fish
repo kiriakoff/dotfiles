@@ -1,0 +1,2 @@
+set -x EDITOR nvim
+set -x POETRY_VIRTUALENVS_IN_PROJECT true
