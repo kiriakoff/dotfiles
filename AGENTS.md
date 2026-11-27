@@ -56,7 +56,7 @@
 | `.chezmoidata.<fmt>` и `.chezmoidata/` | статические данные для шаблонов (`json`, `jsonc`, `toml`, `yaml`). **Не шаблонируются!** Нужны движку до старта шаблонов. Несколько файлов мержатся в лексикографическом порядке; мержатся только словари, списки заменяются целиком |
 | `.chezmoi.<fmt>.tmpl` | шаблон конфига; исполняется `chezmoi init` / `apply --init` **до** чтения source. Видит `data` конфига, шаблонные и init-функции; НЕ видит `.chezmoidata` и `.chezmoitemplates` |
 | `.chezmoiexternal.<fmt>` и `.chezmoiexternals/` | внешние ресурсы: `archive`, `file`, `archive-file`, `git-repo`. Сам файл — шаблон |
-| `.chezmoiignore` | шаблон; glob-паттерны «не применять в `$HOME`»; `!` отрицает паттерн |
+| `.chezmoiignore` | шаблон; glob-паттерны **целевых путей** («не применять в `$HOME`», напр. `.config/niri`, не `dot_config/niri`); `!` отрицает паттерн |
 | `.chezmoiremove` | паттерны целей на удаление из `$HOME` |
 | `.chezmoiroot` | имя подкаталога, который считать корнем source (напр. `home`) |
 | `.chezmoiversion` | минимальная версия chezmoi для этого source |
@@ -131,8 +131,12 @@ font: {{ .font }}
 `.chezmoiignore` исключать обёртки по условию ОС/хоста:
 
 ```text
-{{ if ne .chezmoi.os "darwin" }}dot_config/A{{ end }}
+{{ if ne .chezmoi.os "darwin" }}.config/A{{ end }}
 ```
+
+Важно: паттерны в `.chezmoiignore` — **целевые** пути (`.config/A`), а не
+source-имена (`dot_config/A`); префиксы атрибутов здесь уже «сняты».
+Неверный паттерн просто не совпадёт ни с чем — и файл молча начнёт применяться.
 
 ### 5. Внешние ресурсы: `.chezmoiexternal.<fmt>` (сам — шаблон)
 
