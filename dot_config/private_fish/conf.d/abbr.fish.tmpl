@@ -14,6 +14,11 @@ if status --is-interactive
     abbr --add zz lazygit
     abbr --add tree tree -C
     abbr --add cd-chezmoi cd ~/.local/share/chezmoi
+{{- if eq .chezmoi.os "linux" }}
+
+    # pacman-пакет go-task ставит бинарник как go-task, а не task (как brew на мака)
+    alias task=go-task
+{{- end }}
     abbr --add upd 'task -g all'
 {{- if eq .chezmoi.os "darwin" }}
 
