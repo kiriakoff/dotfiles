@@ -1,0 +1,16 @@
+{{- $m := index .kitty.mods .chezmoi.os }}
+{{- if eq .chezmoi.os "darwin" -}}
+# jump to beginning and end of word
+map {{ $m.superRole }}+left send_text all \x1b\x62
+map {{ $m.superRole }}+right send_text all \x1b\x66
+
+# jump to beginning and end of line
+map {{ $m.main }}+left send_text all \x01
+map {{ $m.main }}+right send_text all \x05
+
+# remove parts
+map {{ $m.main }}+backspace send_text all \x15
+map {{ $m.main }}+delete send_text all \x0b
+map {{ $m.superRole }}+backspace send_text all \x17
+map {{ $m.superRole }}+delete send_text all \x1bd
+{{- end }}

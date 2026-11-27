@@ -1,0 +1,16 @@
+# To check pressed keys:
+# kitten show-key -m kitty
+
+{{- $m := index .kitty.mods .chezmoi.os }}
+{{- if eq .chezmoi.os "darwin" }}
+
+# clear the terminal screen
+map {{ $m.main }}+k combine : clear_terminal scrollback active : send_text normal,application \x0c
+
+# load config
+map {{ $m.main }}+f5 load_config_file {{ .chezmoi.homeDir }}/.config/kitty/kitty.conf
+
+# clipboard (linux: kitty default ctrl+shift+c/v is used)
+map {{ $m.main }}+c copy_to_clipboard
+map {{ $m.main }}+v paste_from_clipboard
+{{- end }}

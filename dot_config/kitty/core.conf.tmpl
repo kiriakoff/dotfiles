@@ -1,0 +1,13 @@
+{{- with $fish := lookPath "fish" -}}
+shell {{ $fish }}
+{{- end }}
+shell_integration no-sudo
+confirm_os_window_close 0
+touch_scroll_multiplier 1
+enabled_layouts splits
+enable_audio_bell no
+
+{{ if eq .chezmoi.os "darwin" -}}
+# alt combos fix
+macos_option_as_alt yes
+{{- end }}

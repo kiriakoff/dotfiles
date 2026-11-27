@@ -1,0 +1,40 @@
+{{- $m := index .kitty.mods .chezmoi.os -}}
+# f1> chords: splits and navigation (both OSes)
+
+# Create a new window splitting the space used by the existing one so that
+# the two windows are placed one above the other
+map f1>% launch --location=vsplit --cwd=current
+
+# Create a new window splitting the space used by the existing one so that
+# the two windows are placed side by side
+map f1>" launch --location=hsplit --cwd=current
+
+# Create a new window splitting the space used by the existing one so that
+# the two windows are placed side by side if the existing window is wide or
+# one above the other if the existing window is tall.
+map f1>space launch --location=split --cwd=current
+
+# Rotate the current split, changing its split axis from vertical to
+# horizontal or vice versa
+map f1>o layout_action rotate
+
+# Switch focus to the neighboring window in the indicated direction
+map f1>left neighboring_window left
+map f1>right neighboring_window right
+map f1>up neighboring_window up
+map f1>down neighboring_window down
+
+# Move the active window in the indicated direction
+map f1>shift+up move_window up
+map f1>shift+left move_window left
+map f1>shift+right move_window right
+map f1>shift+down move_window down
+
+map f1>- previous_window
+
+map f1>x close_window
+
+{{ if eq .chezmoi.os "darwin" -}}
+# eat cmd+enter
+map {{ $m.main }}+enter discard_event
+{{- end }}
