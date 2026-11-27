@@ -1,8 +1,7 @@
 kitty:
-  # Тема мака: dark | light — выбор в style/init.conf.tmpl.
-  # На Linux — noctalia: style/themes/noctalia.conf.tmpl подключает партиал
-  # style/themes/.noctalia.conf; на мака шаблон рендерится пустым,
-  # и целевой файл не деплоится.
+  # Тема мака: dark | light — выбор в kitty.conf.tmpl.
+  # На Linux — noctalia: живой файл themes/noctalia.conf в ~/.config/kitty/themes
+  # генерит сама noctalia (chezmoi не управляет, source не содержит).
   theme: dark
   # Роли модификаторов для биндов (binds/*.conf.tmpl)
   mods:

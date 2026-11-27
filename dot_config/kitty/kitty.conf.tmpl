@@ -1,0 +1,14 @@
+include core.conf
+globinclude binds/*.conf
+include style/init.conf
+{{- if eq .chezmoi.os "linux" }}
+# Noctalia — живая тема Linux-машины: файл генерит сама noctalia
+# (~/.config/kitty/themes/noctalia.conf), chezmoi его не управляет.
+include themes/noctalia.conf
+{{- else if eq .kitty.theme "light" }}
+include themes/light-theme.conf
+include themes/light-theme-bar.conf
+{{- else }}
+include themes/dark-theme.conf
+include themes/dark-theme-bar.conf
+{{- end }}
