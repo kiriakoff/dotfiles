@@ -1,5 +1,3 @@
-{{- if eq .chezmoi.os "darwin" -}}
-{{- /* Скилл нужен только корпоративному маку (tclaude + seatbelt); на Linux/opencode песочницы нет — рендер в пустоту не создаёт и удаляет таргет */ -}}
 ---
 name: tclaude-sandbox
 description: Ограничения корпоративной сборки Claude Code (tclaude) на macOS — seatbelt-песочница и хуки инструментов. Использовать при operation not permitted / EPERM, отказах записи вне проекта или в ~/.config, сломанном heredoc в zsh, ошибках curl SSL (корпоративный CA), отказе установки скиллов, недоступности ps/top/docker.sock, либо перед операциями с целями chezmoi и любыми сетевыми/процессными странностями.
@@ -76,4 +74,3 @@ description: Ограничения корпоративной сборки Clau
 
 Работа с дотфайлами — скилл `chezmoi`; полный справочник — `AGENTS.md` в source-каталоге
 `~/.local/share/chezmoi`. На Linux-ноуте (opencode) песочницы нет — весь этот скилл неприменим.
-{{- end -}}

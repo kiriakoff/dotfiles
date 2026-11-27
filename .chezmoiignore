@@ -3,3 +3,6 @@ README.md
 
 {{/* каталог из многих файлов — гейтить каждый изнутри хуже одной строки */}}
 {{ if ne .chezmoi.os "linux" }}.config/niri{{ end }}
+
+{{/* скилл нужен только корпоративному маку; на Linux каталог из source не создавать */}}
+{{ if ne .chezmoi.os "darwin" }}.claude/skills/tclaude-sandbox{{ end }}
