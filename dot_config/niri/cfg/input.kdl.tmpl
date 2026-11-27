@@ -1,0 +1,36 @@
+// ────────────── Input Configuration ──────────────
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Input
+
+input {
+    keyboard {
+        xkb {
+	    options "ctrl:nocaps,grp:f23_toggle"
+            //If you want to overwrite your keyboard layout,
+            // uncomment the line below and change the layout accordingly.
+            layout "us,ru" // Use the American keyboard layout
+
+        }
+	// numlock // Enable numlock on startup
+    }
+
+    touchpad {
+        tap // Enable tap-to-click
+        natural-scroll // Enable natural (macOS-style) scrolling
+        // Slow down scroll for GUI apps: Chrome/Telegram over-amplify hi-res deltas.
+        // kitty is compensated back to native speed via touch_scroll_multiplier
+        // in kitty core.conf, which must stay = 1 / this value.
+        // The value is defined once in .chezmoidata.yaml (niri.scrollFactor);
+        // kitty computes touch_scroll_multiplier = 1 / factor itself.
+        scroll-factor {{ .niri.scrollFactor }}
+    }
+
+    mouse {
+        // If you want to disable Mouse Acceleration,
+        // uncomment the lines below.
+        //accel-profile "flat"
+        //accel-speed 0.0
+    }
+
+    focus-follows-mouse // Automatically focus windows under the mouse pointer
+    workspace-auto-back-and-forth // Enable workspace back & forth switching
+}

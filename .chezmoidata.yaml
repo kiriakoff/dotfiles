@@ -12,3 +12,9 @@ kitty:
     linux:
       main: ctrl
       superRole: super # win
+
+niri:
+  # Тачпад niri: scroll-factor (рендерится в niri/cfg/input.kdl.tmpl).
+  # kitty компенсирует: touch_scroll_multiplier = 1 / scrollFactor
+  # (считается в core.conf.tmpl), меняется только здесь.
+  scrollFactor: 0.2
