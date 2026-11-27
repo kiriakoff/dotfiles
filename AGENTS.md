@@ -138,6 +138,13 @@ font: {{ .font }}
 source-имена (`dot_config/A`); префиксы атрибутов здесь уже «сняты».
 Неверный паттерн просто не совпадёт ни с чем — и файл молча начнёт применяться.
 
+Для **одиночного** файла проще самогейт в самом шаблоне: обернуть содержимое
+`X.tmpl` в `{{- if eq .chezmoi.os "darwin" -}}…{{- end -}}` — на других ОС
+рендер пуст, таргет не создаётся/удаляется; глобальный ignore не трогается
+(пример: `dot_claude/skills/tclaude-sandbox/SKILL.md.tmpl`). Шаблон должен
+заканчиваться ровно на `{{- end -}}` без перевода строки, иначе рендер на
+«чужой» ОС будет не пустой, а `\n`.
+
 ### 5. Внешние ресурсы: `.chezmoiexternal.<fmt>` (сам — шаблон)
 
 ```toml
@@ -286,8 +293,9 @@ chezmoi doctor
   `XDG_CONFIG_HOME="$TMPDIR/xdg" chezmoi execute-template < dot_config/kitty/core.conf.tmpl`
   (конфиг не нужен — данные шаблонов живут в `.chezmoidata.*`; `init` не запускать).
 - Скилы: запись в `~/.claude/skills/**` и в проектный `.claude/**` агентом запрещена
-  хуками. Скилл `chezmoi` управляется самим chezmoi: source `dot_claude/skills/chezmoi/SKILL.md`
-  → `~/.claude/skills/chezmoi/SKILL.md`, ставится обычным `chezmoi apply`.
+  хуками. Скиллы `chezmoi` и `tclaude-sandbox` управляются самим chezmoi: source
+  `dot_claude/skills/<имя>/` → `~/.claude/skills/<имя>/`, ставятся обычным `chezmoi apply`;
+  `tclaude-sandbox` macOS-only и гейтится самим шаблоном (рендер в пустоту на linux).
   Скиллы Claude Code читает только из подкаталогов `skills/<имя>/SKILL.md` —
   плоский файл в `skills/` не подхватывается.
 

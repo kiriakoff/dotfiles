@@ -1,6 +1,5 @@
 AGENTS.md
 README.md
 
-{{/* скилл tclaude-sandbox нужен только корпоративному маку (tclaude + seatbelt); на Linux/opencode песочницы нет */}}
-{{ if ne .chezmoi.os "darwin" }}.claude/skills/tclaude-sandbox{{ end }}
+{{/* каталог из многих файлов — гейтить каждый изнутри хуже одной строки */}}
 {{ if ne .chezmoi.os "linux" }}.config/niri{{ end }}
