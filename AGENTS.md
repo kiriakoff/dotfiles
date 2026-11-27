@@ -14,8 +14,6 @@
 1. Любой файл здесь, кроме `AGENTS.md`, `README.md` и спецфайлов `.chezmoi*`,
    потенциально попадёт в `$HOME`. Держать каталог чистым.
 2. Шаблоны проверять до apply: `chezmoi execute-template`, `chezmoi diff`.
-3. Коммит-сообщения заканчивать строкой
-   `Co-Authored-By: Claude Code <noreply@anthropic.com>`.
 
 ## Кодирование имён
 
