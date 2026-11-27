@@ -21,5 +21,7 @@ opt.wrap = true -- Автоматический перенос длинных с
 
 opt.undofile = true -- Сохранять историю отмен между сессиями
 opt.swapfile = false -- Отключить swap-файлы (они раздражают)
-opt.fileencoding = "utf-8" -- Кодировка файлов
+-- fileencoding НЕ ставить: она buffer-local (касалась бы только первого буфера;
+-- utf-8 в nvim и так дефолт), а на nomodifiable-буфере (например, панель lazy
+-- при первой установке плагинов) nvim 0.12 падает E21: modifiable is off.
 opt.clipboard = "unnamedplus" -- Использовать системный буфер обмена
