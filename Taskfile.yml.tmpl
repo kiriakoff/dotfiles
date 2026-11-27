@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+{{- if eq .chezmoi.os "darwin" }}
+  update brew:
+    desc: Update Homebrew and upgrade all formulae
+    ignore_error: true
+    cmds:
+      - brew update
+      - brew upgrade --yes
+
+  update dp:
+    desc: Update dp and restart its daemon
+    ignore_error: true
+    cmds:
+      - dp update
+      - dp daemon restart
+{{ end }}{{- if eq .chezmoi.os "linux" }}
+  update pacman:
+    desc: Upgrade system packages via pacman
+    ignore_error: true
+    cmd: |-
+      if command -v pacman &>/dev/null
+      then
+          sudo pacman -Syu
+      else
+          echo pacman is not available, skipping
+      fi
+{{ end }}
+  update rust:
+    desc: Update Rust toolchain via rustup
+    ignore_error: true
+    cmd: rustup update
+
+  update npm:
+    desc: Update npm itself and all global packages
+    ignore_error: true
+    cmds:
+      - npm install --global npm@latest
+      - npm update --global
+
+  update nvim:
+    desc: Sync all Neovim plugins via Lazy
+    ignore_error: true
+    cmd: nvim --headless "+Lazy! sync" +qa
+
+  update tldr:
+    desc: Update tldr pages
+    ignore_error: true
+    cmd: tldr --update
+
+  clean up docker:
+    desc: Prune all unused Docker data if the daemon is running
+    ignore_error: true
+    cmd: |-
+      if docker info &>/dev/null
+      then
+          docker system prune --all --volumes --force
+      else
+          echo Docker daemon is not running
+      fi
+
+  all:
+    desc: Run all updates
+    cmds:
+{{- if eq .chezmoi.os "darwin" }}
+      - task: update brew
+      - task: update dp
+{{- end }}{{- if eq .chezmoi.os "linux" }}
+      - task: update pacman
+{{- end }}
+      - task: update rust
+      - task: update npm
+      - task: update nvim
+      - task: update tldr
+      - task: clean up docker
