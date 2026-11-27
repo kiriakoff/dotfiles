@@ -1,0 +1,6 @@
+# Идентификация для github.com — подключается из ~/.gitconfig
+# через includeIf "hasconfig:remote.*.url:…github.com…".
+# Репозитории на других хостах эту секцию не видят.
+[user]
+	name = Fedor Kiryakov
+	email = kiriakov.f.m@gmail.com
