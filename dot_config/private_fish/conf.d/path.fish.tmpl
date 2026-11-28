@@ -2,3 +2,12 @@
 fish_add_path /opt/homebrew/bin
 {{ end -}}
 fish_add_path ~/.local/bin
+# rustup: бинари активного тулчейна (cargo, rustc, rust-analyzer, rustfmt, ...).
+# CachyOS-билд rustup не создаёт ~/.cargo/bin, поэтому путь спрашиваем у rustup
+# (каталог stable-* стабилен между обновлениями тулчейна).
+if type -q rustup
+    set -l rust_bin (dirname (rustup which rustc 2>/dev/null))
+    if test -n "$rust_bin"
+        fish_add_path $rust_bin
+    end
+end
