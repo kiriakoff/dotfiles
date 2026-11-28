@@ -4,6 +4,8 @@ return {
   dependencies = {
     -- Менеджер серверов, которых нет в пакетах дистрибутива (напр. ansiblels)
     { 'mason-org/mason.nvim', opts = {} },
+    -- Каталог JSON-схем: подключается ниже к yamlls
+    { 'b0o/schemastore.nvim' },
   },
   config = function()
     --- Диагностика: как показывать ошибки/предупреждения
@@ -55,10 +57,20 @@ return {
       },
     })
 
+    -- yamlls + schemastore: готовые схемы (GitHub Actions, docker-compose, pre-commit...)
+    -- ВАЖНО: rust_analyzer здесь НЕ включаем — его поднимает сам rustaceanvim
+    vim.lsp.config('yamlls', {
+      settings = {
+        yaml = {
+          schemaStore = { enable = false, url = '' }, -- каталог берём из плагина
+          schemas = require('schemastore').yaml.schemas(),
+        },
+      },
+    })
+
     --- Включение серверов: запустятся сами для подходящих файлов.
     --- Отсутствующий в PATH сервер просто не подключится (не ошибка).
     vim.lsp.enable({
-      'rust_analyzer', -- Rust (rustup component add rust-analyzer)
       'pyright', -- Python: типы, навигация (pacman/brew: pyright)
       'ruff', -- Python: линт + быстрые фиксы (pacman/brew: ruff)
       'bashls', -- Bash (pacman/brew: bash-language-server)
