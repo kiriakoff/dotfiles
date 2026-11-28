@@ -30,7 +30,20 @@ opt.clipboard = "unnamedplus" -- Использовать системный б�
 -- транслируются в клавиши QWERTY (по физическому расположению), поэтому все
 -- бинды и motions работают без переключения раскладки. В insert-режиме langmap
 -- не действует — там печатается обычный русский текст.
--- Лидер (space) одинаковый в обеих раскладках, так что <leader>-бинды и так работали.
--- Ограничение: комбинации с Alt langmap не переводит; если зуднет — есть
--- плагин Wansmer/langmapper.nvim, он умнее (умеет и <C-ф>, и insert-режим).
-opt.langmap = 'ФИСВУАПРШОЛДЬТЩЗЙКЫЕГМЦЧНЯ;ABCDEFGHIJKLMNOPQRSTUVWXYZ,фисвуапршолдьтщзйкыегмцчня;abcdefghijklmnopqrstuvwxyz,ёЁ;`~'
+-- Пунктуация тоже на местах: ж=; э=' х=[ ъ=] б=, ю=. и с шифтом Ж=: Х={ Ъ=}
+-- Б=< Ю=> — т.е. Shift+ж открывает командную строку (та же физическая клавиша,
+-- что Shift+; в EN). Символы , . / : " существуют в ОБОИХ раскладках, поэтому
+-- в langmap их не вносят — иначе ломается EN-сценарий (рекурсия трансляции).
+-- Символы ; , " | \ в langmap экранируются бэкслешем (:h langmap) — делаем это
+-- через vim.fn.escape, а не руками (каноническая схема из dotfiles habamax/Wansmer).
+local function lm_escape(str)
+  return vim.fn.escape(str, [[;,."|\]])
+end
+local en_lower = [[`qwertyuiop[]asdfghjkl;'zxcvbnm,.]]
+local ru_lower = [[ёйцукенгшщзхъфывапролджэячсмитьбю]]
+local en_upper = [[~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>]]
+local ru_upper = [[ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ]]
+opt.langmap = table.concat({
+  lm_escape(ru_upper) .. ';' .. lm_escape(en_upper),
+  lm_escape(ru_lower) .. ';' .. lm_escape(en_lower),
+}, ',')

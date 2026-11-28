@@ -7,6 +7,7 @@ return {
     { '<leader>fb', function() require('fzf-lua').buffers() end, desc = 'Буферы' },
     { '<leader>fr', function() require('fzf-lua').oldfiles() end, desc = 'Недавние файлы' },
     { '<leader>fh', function() require('fzf-lua').helptags() end, desc = 'Справка :h по слову' },
+    { '<leader>;', function() require('fzf-lua').commands() end, desc = 'Команды (fzf)' },
     { '<leader>ss', function() require('fzf-lua').lsp_document_symbols() end, desc = 'Символы файла' },
     { '<leader>sS', function() require('fzf-lua').lsp_live_workspace_symbols() end, desc = 'Символы проекта (live)' },
     -- Варианты через fzf: вместо мгновенного прыжка — список с превью
