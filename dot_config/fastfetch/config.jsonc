@@ -1,0 +1,105 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "none"
+  },
+  "display": {
+    "separator": "",
+    "percent": {
+      "type": 2
+    },
+    "size": {
+      "ndigits": 0
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "format": "{##717c7c}     _____________\n{##717c7c}    /            /   {##98bb6c}◯{##717c7c}\n{##717c7c}   /    _______ /\n{##717c7c}  /    /          {##7e9cd8}⟋─⟍{##717c7c}\n{##717c7c} /    /           {##7e9cd8}⟍_⟋{##717c7c} ___\n{##717c7c} \\    \\              /   \\\n{##717c7c}  \\    \\_____________\\___/\n{##717c7c}   \\                /\n{##717c7c}    \\_____________ /"
+    },
+    "break",
+    {
+      "type": "title",
+      "key": " {##938aa9}󰀄 ",
+      "title": {
+        "color": {
+          "user": "#98bb6c",
+          "at": "#717c7c",
+          "host": "#7e9cd8"
+        }
+      }
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": " {##7e9cd8}󰣇 {#default}System"
+    },
+    {
+      "type": "host",
+      "key": "   {##717c7c}├─ {##c0a36e}󰌥 {#default}"
+    },
+    {
+      "type": "os",
+      "key": "   {##717c7c}├─ {##7e9cd8}󰣇 {#default}"
+    },
+    {
+      "type": "kernel",
+      "key": "   {##717c7c}├─ {##6a9589}󰒋 {#default}"
+    },
+    {
+      "type": "uptime",
+      "key": "   {##717c7c}├─ {##98bb6c}󰅐 {#default}"
+    },
+    {
+      "type": "packages",
+      "key": "   {##717c7c}╰─ {##e6c384}󰏖 {#default}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": " {##938aa9}󰖯 {#default}Desktop"
+    },
+    {
+      "type": "wm",
+      "key": "   {##717c7c}├─ {##7fb4ca}󰀺 {#default}"
+    },
+    {
+      "type": "terminal",
+      "key": "   {##717c7c}├─ {##7fb4ca}󰆍 {#default}"
+    },
+    {
+      "type": "shell",
+      "key": "   {##717c7c}╰─ {##98bb6c}$ {#default}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": " {##c0a36e}󰒓 {#default}Hardware"
+    },
+    {
+      "type": "cpu",
+      "key": "   {##717c7c}├─ {##c0a36e}󰻠 {#default}"
+    },
+    {
+      "type": "gpu",
+      "key": "   {##717c7c}├─ {##957fb8}󰢮 {#default}"
+    },
+    {
+      "type": "memory",
+      "key": "   {##717c7c}├─ {##7e9cd8}󰍛 {#default}"
+    },
+    {
+      "type": "disk",
+      "key": "   {##717c7c}├─ {##98bb6c}󰋊 {#default}"
+    },
+    {
+      "type": "battery",
+      "key": "   {##717c7c}╰─ {##98bb6c}󰁹 {#default}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": " {##938aa9}󰏘 {#default}● ● ● ● ● ● ● ●"
+    }
+  ]
+}
