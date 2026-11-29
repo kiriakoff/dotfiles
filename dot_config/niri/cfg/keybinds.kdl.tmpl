@@ -19,8 +19,6 @@ binds {
     Mod+Space                           hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
     Mod+Delete                          hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }
-    Mod+U                               hotkey-overlay-title="Emoji/Unicode picker: bemoji (insert)" { spawn "{{ .chezmoi.homeDir }}/.local/bin/bemoji-picker"; }
-    Mod+Ctrl+U                           hotkey-overlay-title="Emoji/Unicode picker: bemoji (copy)" { spawn "{{ .chezmoi.homeDir }}/.local/bin/bemoji-picker" "-c"; }
     Mod+V                               hotkey-overlay-title="Clipboard history: cliphist" { spawn-sh "cliphist list | fuzzel -d | cliphist decode | wl-copy"; }
 
     // Please set the text editor of your choice.
