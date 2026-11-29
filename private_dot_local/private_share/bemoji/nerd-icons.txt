@@ -5,7 +5,6 @@
 󰅐 Clock
 󰏖 Package
 󰖯 Window
- Terminal
 󰆍 Console
 󰀺 Window manage
 󰆍 Shell prompt

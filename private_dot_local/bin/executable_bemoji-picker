@@ -5,11 +5,12 @@
 # вызывай с -c — тогда символ попадёт в буфер обмена вместо печати.
 BEMOJI_PICKER_CMD="fuzzel -d"
 BEMOJI_CLIP_CMD="wl-copy"
-BEMOJI_TYPE_CMD="wtype"
+SELF_DIR=$(dirname "$0")
+BEMOJI_TYPE_CMD="$SELF_DIR/bemoji-type"  # скрипт с задержкой: фокус возвращается не мгновенно
 export BEMOJI_PICKER_CMD BEMOJI_CLIP_CMD BEMOJI_TYPE_CMD
 
 if [ "${1:-}" = "-c" ]; then
     shift
-    exec bemoji -c "$@"
+    exec bemoji -c -F sane "$@"
 fi
-exec bemoji -t "$@"
+exec bemoji -t -F sane "$@"

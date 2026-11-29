@@ -1,0 +1,18 @@
+#!/bin/sh
+# Тайпер для bemoji: микрозадержка (фокус возвращается не мгновенно),
+# затем wtype. Плюс диагностика в /tmp/opencode/bemoji-type.log
+LOG=/tmp/opencode/bemoji-type.log
+sleep 0.25
+
+{
+    echo "=== $(date +%H:%M:%S.%N) ==="
+    echo "arg: [$1]"
+    echo "WAYLAND_DISPLAY: [$WAYLAND_DISPLAY]"
+    echo "focused: $(niri msg focused-window 2>&1 | head -2 | tr '\n' ' ')"
+} >> "$LOG" 2>&1
+
+if wtype "$1" 2>> "$LOG"; then
+    echo "wtype: OK" >> "$LOG"
+else
+    echo "wtype: FAILED" >> "$LOG"
+fi
