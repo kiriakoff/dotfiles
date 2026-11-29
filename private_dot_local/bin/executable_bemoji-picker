@@ -1,0 +1,15 @@
+#!/bin/sh
+# Пикер эмодзи/юникода (bemoji): fuzzel поверх, вставка в активное окно.
+# Кастомные списки: ~/.local/share/bemoji/*.txt (drawing.txt — символы рисования).
+# Если wtype не печатает эмодзи в какое-то приложение (известный косяк wtype),
+# вызывай с -c — тогда символ попадёт в буфер обмена вместо печати.
+BEMOJI_PICKER_CMD="fuzzel -d"
+BEMOJI_CLIP_CMD="wl-copy"
+BEMOJI_TYPE_CMD="wtype"
+export BEMOJI_PICKER_CMD BEMOJI_CLIP_CMD BEMOJI_TYPE_CMD
+
+if [ "${1:-}" = "-c" ]; then
+    shift
+    exec bemoji -c "$@"
+fi
+exec bemoji -t "$@"

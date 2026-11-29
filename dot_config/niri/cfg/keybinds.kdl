@@ -19,6 +19,8 @@ binds {
     Mod+Space                           hotkey-overlay-title="Open App Launcher: noctalia launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: noctalia lock" { spawn-sh "noctalia msg session lock"; }
     Mod+Delete                          hotkey-overlay-title="Session Menu: noctalia sessionMenu" { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+U                               hotkey-overlay-title="Emoji/Unicode picker: bemoji (insert)" { spawn "bemoji-picker"; }
+    Mod+I                               hotkey-overlay-title="Emoji/Unicode picker: bemoji (copy)" { spawn "bemoji-picker" "-c"; }
 
     // Please set the text editor of your choice.
     // Mod+Shift+E                               hotkey-overlay-title="Open Text Editor: Zed" { spawn "zed"; }

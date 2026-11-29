@@ -1,0 +1,22 @@
+󰀄 Smile face
+󰣇 Arch Linux
+󰌥 Laptop
+󰒋 Kernel gear
+󰅐 Clock
+󰏖 Package
+󰖯 Window
+ Terminal
+󰆍 Console
+󰀺 Window manage
+󰆍 Shell prompt
+󰻠 CPU
+󰢮 GPU
+󰍛 Memory
+󰋊 Disk
+󰁹 Battery
+󰏘 Palette
+󰣇 Arch wave
+├ Tree branch
+╰ Tree end
+─ Line
+│ Vline
