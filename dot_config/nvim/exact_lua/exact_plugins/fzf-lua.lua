@@ -1,9 +1,12 @@
+-- Корень проекта для файлового поиска и дерева — см. config/project.lua
+local root = require('config.project').root
+
 return {
   'ibhagwan/fzf-lua',
   -- Загружается при первом нажатии любой из клавиш ниже
   keys = {
-    { '<leader>ff', function() require('fzf-lua').files() end, desc = 'Файлы проекта' },
-    { '<leader>fg', function() require('fzf-lua').live_grep() end, desc = 'Grep по проекту (live)' },
+    { '<leader>ff', function() require('fzf-lua').files({ cwd = root() }) end, desc = 'Файлы проекта' },
+    { '<leader>fg', function() require('fzf-lua').live_grep({ cwd = root() }) end, desc = 'Grep по проекту (live)' },
     { '<leader>fb', function() require('fzf-lua').buffers() end, desc = 'Буферы' },
     { '<leader>fr', function() require('fzf-lua').oldfiles() end, desc = 'Недавние файлы' },
     { '<leader>fh', function() require('fzf-lua').helptags() end, desc = 'Справка :h по слову' },
