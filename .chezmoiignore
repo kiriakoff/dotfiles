@@ -6,3 +6,8 @@ README.md
 
 {{/* скилл нужен только корпоративному маку; на Linux каталог из source не создавать */}}
 {{ if ne .chezmoi.os "darwin" }}.claude/skills/tclaude-sandbox{{ end }}
+
+{{/* пикер rofimoji/rofi + systemd environment.d — только для линукса */}}
+{{ if ne .chezmoi.os "linux" }}.config/rofi
+.config/rofimoji.rc
+.config/environment.d{{ end }}
