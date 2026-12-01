@@ -1,4 +1,0 @@
-action = type
-files = [emojis_*, math, box_drawing, block_elements, geometric_shapes, geometric_shapes_extended, symbols_for_legacy_computing, symbols_for_legacy_computing_supplement, miscellaneous_symbols, miscellaneous_technical, miscellaneous_symbols_and_arrows, braille_patterns, control_pictures, nerd_font]
-skin-tone = neutral
-prompt = 󰏘
