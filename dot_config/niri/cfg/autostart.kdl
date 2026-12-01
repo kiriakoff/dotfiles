@@ -2,6 +2,3 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Miscellaneous#spawn-sh-at-startup
 
     spawn-at-startup "noctalia"
-    // ────────────── Clipboard history ──────────────
-    // https://github.com/sentriz/cliphist
-    spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
