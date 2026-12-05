@@ -6,3 +6,7 @@ README.md
 
 {{/* скилл нужен только корпоративному маку; на Linux каталог из source не создавать */}}
 {{ if ne .chezmoi.os "darwin" }}.claude/skills/tclaude-sandbox{{ end }}
+
+{{/* systemd user environment — только Linux; гейтим каталог целиком,
+чтобы на маке не создавался пустой ~/.config/environment.d */}}
+{{ if ne .chezmoi.os "linux" }}.config/environment.d{{ end }}
