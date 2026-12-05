@@ -116,10 +116,21 @@ show_selection_mark: true
 #  (they're otherwise not entered by broot unless selected)
 #
 special_paths: {
+{{- if eq .chezmoi.os "darwin" }}
+    "/Volumes" : {
+        list: "never"
+        sum: "never"
+    }
+    "/Library" : {
+        list: "never"
+        sum: "never"
+    }
+{{- else if eq .chezmoi.os "linux" }}
     "/media" : {
         list: "never"
         sum: "never"
     }
+{{- end }}
     "~/.config": { "show": "always" }
     "trav": {
         show: always
