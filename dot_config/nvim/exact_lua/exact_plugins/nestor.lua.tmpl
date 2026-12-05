@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" -}}
+-- Nestor: ИИ-автодополнение (аналог Copilot) — одно- и многострочные подсказки.
+-- Только macOS: корпоративный ассистент, на Linux-ноуте не нужен.
+-- Установка по доке: https://nestor.pages.devplatform.tcsbank.ru/assistant/docs/getting-started/
+-- Многострочные подсказки приходят с сервера автоматически в конце блоков
+-- (c-like — по скобкам, py-like — по отступам); плагин рисует их виртуальными строками.
+return {
+  url = 'ssh://git@gitlab.tcsbank.ru:7999/nestor/assistant.git',
+  name = 'nestor', -- иначе lazy выведет имя из URL ('assistant')
+  dependencies = { 'nvim-lua/plenary.nvim' },
+  config = function(plugin)
+    vim.opt.rtp:append(plugin.dir .. '/neovim_plugin')
+    -- vimdoc подхватывается только после правки rtp
+    vim.cmd('helptags ALL')
+    require('nestor').setup()
+  end,
+}
+{{- end -}}
