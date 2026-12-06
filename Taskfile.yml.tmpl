@@ -17,22 +17,26 @@ tasks:
     cmds:
       - dp update
       - dp daemon restart
-{{ end }}{{- if eq .chezmoi.os "linux" }}
+{{- end }}
+
+{{- if eq .chezmoi.os "linux" }}
   update pacman:
     desc: Upgrade system packages via pacman
     ignore_error: true
     cmd: |-
       if command -v pacman &>/dev/null
       then
-          sudo pacman -Syu
+          sudo pacman -Syu --noconfirm
       else
           echo pacman is not available, skipping
       fi
-{{ end }}
+{{- end }}
+
   update rust:
     desc: Update Rust toolchain via rustup
     ignore_error: true
     cmd: rustup update
+{{- if eq .chezmoi.os "darwin" }}
 
   update npm:
     desc: Update npm itself and all global packages
@@ -40,6 +44,7 @@ tasks:
     cmds:
       - npm install --global npm@latest
       - npm update --global
+{{- end }}
 
   update nvim:
     desc: Sync all Neovim plugins via Lazy
@@ -68,11 +73,14 @@ tasks:
 {{- if eq .chezmoi.os "darwin" }}
       - task: update brew
       - task: update dp
-{{- end }}{{- if eq .chezmoi.os "linux" }}
+{{- end }}
+{{- if eq .chezmoi.os "linux" }}
       - task: update pacman
 {{- end }}
       - task: update rust
+{{- if eq .chezmoi.os "darwin" }}
       - task: update npm
+{{- end }}
       - task: update nvim
       - task: update tldr
       - task: clean up docker
