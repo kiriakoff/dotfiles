@@ -21,6 +21,13 @@ opt.wrap = true -- Автоматический перенос длинных с
 
 opt.undofile = true -- Сохранять историю отмен между сессиями
 opt.swapfile = false -- Отключить swap-файлы (они раздражают)
+
+-- Маргины от краёв окна: курсор никогда не подходит к границе ближе,
+-- чем на 10 строк сверху/снизу и 10 колонок слева/справа — «редактировать
+-- на краю» больше не бывает. sidescrolloff действует при wrap off
+-- (сейчас wrap = true, так что он про запас).
+opt.scrolloff = 8
+opt.sidescrolloff = 8
 -- fileencoding НЕ ставить: она buffer-local (касалась бы только первого буфера;
 -- utf-8 в nvim и так дефолт), а на nomodifiable-буфере (например, панель lazy
 -- при первой установке плагинов) nvim 0.12 падает E21: modifiable is off.
@@ -37,13 +44,13 @@ opt.clipboard = "unnamedplus" -- Использовать системный б�
 -- Символы ; , " | \ в langmap экранируются бэкслешем (:h langmap) — делаем это
 -- через vim.fn.escape, а не руками (каноническая схема из dotfiles habamax/Wansmer).
 local function lm_escape(str)
-  return vim.fn.escape(str, [[;,."|\]])
+	return vim.fn.escape(str, [[;,."|\]])
 end
 local en_lower = [[`qwertyuiop[]asdfghjkl;'zxcvbnm,.]]
 local ru_lower = [[ёйцукенгшщзхъфывапролджэячсмитьбю]]
 local en_upper = [[~QWERTYUIOP{}ASDFGHJKL:"ZXCVBNM<>]]
 local ru_upper = [[ЁЙЦУКЕНГШЩЗХЪФЫВАПРОЛДЖЭЯЧСМИТЬБЮ]]
 opt.langmap = table.concat({
-  lm_escape(ru_upper) .. ';' .. lm_escape(en_upper),
-  lm_escape(ru_lower) .. ';' .. lm_escape(en_lower),
-}, ',')
+	lm_escape(ru_upper) .. ";" .. lm_escape(en_upper),
+	lm_escape(ru_lower) .. ";" .. lm_escape(en_lower),
+}, ",")

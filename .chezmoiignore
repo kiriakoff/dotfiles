@@ -1,12 +1,20 @@
 AGENTS.md
 README.md
 
-{{/* каталог из многих файлов — гейтить каждый изнутри хуже одной строки */}}
-{{ if ne .chezmoi.os "linux" }}.config/niri{{ end }}
 
-{{/* скилл нужен только корпоративному маку; на Linux каталог из source не создавать */}}
-{{ if ne .chezmoi.os "darwin" }}.claude/skills/tclaude-sandbox{{ end }}
+{{/* Linux only */}}
+{{ if ne .chezmoi.os "linux" }}
 
-{{/* systemd user environment — только Linux; гейтим каталог целиком,
-чтобы на маке не создавался пустой ~/.config/environment.d */}}
-{{ if ne .chezmoi.os "linux" }}.config/environment.d{{ end }}
+.config/niri
+.config/environment.d
+
+{{ end }}
+
+
+{{/* MacOS only */}}
+{{ if ne .chezmoi.os "darwin" }}
+
+.claude/skills/tclaude-sandbox
+
+{{ end }}
+
