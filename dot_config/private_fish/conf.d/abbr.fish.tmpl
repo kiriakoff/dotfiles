@@ -4,12 +4,12 @@ if status --is-interactive
     abbr --add v nvim
     abbr --add py python3
     abbr --add dc docker compose
-    abbr --add dcu dc up --detach
-    abbr --add dcur dcu --force-recreate
-    abbr --add dcub dcu --build
-    abbr --add dcubr dcub --force-recreate
-    abbr --add dcd dc down
-    abbr --add dcl dc logs
+    abbr --add dcu docker compose up --detach
+    abbr --add dcur docker compose up --force-recreate
+    abbr --add dcub docker compose up --build
+    abbr --add dcubr docker compose up --build --force-recreate
+    abbr --add dcd docker compose down
+    abbr --add dcl docker compose logs
     abbr --add ssh kitten ssh
     abbr --add zz lazygit
     abbr --add tree tree -C
