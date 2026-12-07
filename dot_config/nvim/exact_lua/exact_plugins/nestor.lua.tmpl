@@ -10,8 +10,9 @@ return {
   dependencies = { 'nvim-lua/plenary.nvim' },
   config = function(plugin)
     vim.opt.rtp:append(plugin.dir .. '/neovim_plugin')
-    -- vimdoc подхватывается только после правки rtp
-    vim.cmd('helptags ALL')
+    -- vimdoc подхватывается только после правки rtp; точечный helptags вместо ALL,
+    -- т.к. на nvim 0.13 'helptags ALL' падает с E151 на пустом lazy/readme/doc
+    vim.cmd('helptags ' .. plugin.dir .. '/neovim_plugin/doc')
     require('nestor').setup()
   end,
 }
